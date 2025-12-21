@@ -32,3 +32,4 @@ comfy-kitchen
 comfy-aimdo
 scipy
 av>=16.0.0
+prodigy-plus-schedule-free
