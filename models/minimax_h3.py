@@ -99,13 +99,11 @@ class Attention(nn.Module):
         else:
             q = self.q_norm(q.view(b, s, self.heads, self.head_dim))
             k = self.k_norm(k.view(b, s, self.heads, self.head_dim))
-        q = q.to(v.dtype)
-        k = k.to(v.dtype)
 
         q = AttentionTensorContainer(q.transpose(1, 2))
         k = AttentionTensorContainer(k.transpose(1, 2))
         v = AttentionTensorContainer(v.transpose(1, 2))
-        out = optimized_attention(q, k, v, self.heads, mask=attention_mask, skip_reshape=True, transformer_options=transformer_options)
+        out = optimized_attention(q, k, v, self.heads, preferred_attention=self.comfy_attention, mask=attention_mask, skip_reshape=True, transformer_options=transformer_options)
         return self.out_proj(out)
 
 # Patch to force eager rms_rope_split_half so backward works. Even using offical methods to set 'eager' in comfy kitchen doesn't work.
